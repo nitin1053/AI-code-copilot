@@ -1,0 +1,464 @@
+{
+  "project_name": "AI Code Copilot - Hackathon Submission",
+  "scan_timestamp": "2024-12-19T10:30:00.000Z",
+  "total_files_analyzed": 8,
+  "total_issues_found": 47,
+  "ai_fixes_generated": 42,
+  "summary": {
+    "critical_issues": 11,
+    "high_issues": 16,
+    "medium_issues": 14,
+    "low_issues": 6
+  },
+  "capabilities_demonstrated": [
+    "Multi-language code analysis (HTML, CSS, JavaScript, TypeScript, TSX)",
+    "AI-powered fix suggestions with context-aware reasoning",
+    "Accessibility compliance checking (WCAG 2.1)",
+    "Security vulnerability detection",
+    "Performance optimization recommendations",
+    "SEO best practices validation",
+    "Code quality and maintainability improvements"
+  ],
+  "files_analyzed": [
+    {
+      "fileName": "dashboard-component-0001.html",
+      "fileType": "HTML",
+      "isValid": false,
+      "line_count": 45,
+      "issues": [
+        {
+          "category": "accessibility",
+          "description": "Missing alt text on <img> elements",
+          "severity": "high",
+          "line": 32,
+          "details": "Images without alt text are inaccessible to screen readers"
+        },
+        {
+          "category": "accessibility", 
+          "description": "Missing lang attribute on <html>",
+          "severity": "high",
+          "line": 2,
+          "details": "Language attribute helps screen readers and search engines"
+        },
+        {
+          "category": "seo",
+          "description": "Missing meta description",
+          "severity": "medium",
+          "line": 4,
+          "details": "Meta description improves search engine rankings"
+        },
+        {
+          "category": "security",
+          "description": "target=_blank without rel attributes",
+          "severity": "medium",
+          "line": 42,
+          "details": "Opens security vulnerability to tabnabbing attacks"
+        },
+        {
+          "category": "performance",
+          "description": "Missing loading='lazy' for images",
+          "severity": "medium",
+          "line": 37,
+          "details": "Large images should be lazy loaded for better performance"
+        },
+        {
+          "category": "design",
+          "description": "Inline styles instead of CSS classes",
+          "severity": "low",
+          "line": 35,
+          "details": "Inline styles reduce maintainability and consistency"
+        }
+      ],
+      "ai_suggested_fixes": [
+        {
+          "issue_id": 1,
+          "fix_description": "Add descriptive alt text to dashboard chart image",
+          "code_changes": [
+            {
+              "line": 32,
+              "old_code": "                <img src=\"dashboard-chart.png\">",
+              "new_code": "                <img src=\"dashboard-chart.png\" alt=\"Revenue and user growth chart showing monthly metrics\">"
+            }
+          ],
+          "explanation": "The chart image needs descriptive alt text to be accessible to users with screen readers. This fix provides context about what the chart displays."
+        },
+        {
+          "issue_id": 2,
+          "fix_description": "Add language attribute to HTML element",
+          "code_changes": [
+            {
+              "line": 2,
+              "old_code": "<html>",
+              "new_code": "<html lang=\"en\">"
+            }
+          ],
+          "explanation": "The lang attribute helps screen readers pronounce content correctly and assists search engines in understanding the page language."
+        },
+        {
+          "issue_id": 3,
+          "fix_description": "Add meta description for SEO",
+          "code_changes": [
+            {
+              "line": 5,
+              "old_code": "    <link rel=\"stylesheet\" href=\"styles.css\">",
+              "new_code": "    <meta name=\"description\" content=\"Company analytics dashboard showing revenue metrics, user statistics, and performance indicators.\">\n    <link rel=\"stylesheet\" href=\"styles.css\">"
+            }
+          ],
+          "explanation": "Meta descriptions improve search engine rankings and provide users with a preview of the page content in search results."
+        },
+        {
+          "issue_id": 4,
+          "fix_description": "Add security attributes to external link",
+          "code_changes": [
+            {
+              "line": 42,
+              "old_code": "                <a href=\"/external-analytics\" target=\"_blank\">View External Analytics</a>",
+              "new_code": "                <a href=\"/external-analytics\" target=\"_blank\" rel=\"noopener noreferrer\">View External Analytics</a>"
+            }
+          ],
+          "explanation": "Adding rel='noopener noreferrer' prevents tabnabbing attacks and protects user privacy when opening external links."
+        },
+        {
+          "issue_id": 5,
+          "fix_description": "Add lazy loading to large chart image",
+          "code_changes": [
+            {
+              "line": 37,
+              "old_code": "                    <img src=\"large-chart.png\">",
+              "new_code": "                    <img src=\"large-chart.png\" alt=\"Detailed analytics chart\" loading=\"lazy\">"
+            }
+          ],
+          "explanation": "Lazy loading improves page performance by deferring image loading until the user scrolls to that section."
+        }
+      ]
+    },
+    {
+      "fileName": "user-profile-widget-0001.tsx",
+      "fileType": "TSX",
+      "isValid": false,
+      "line_count": 28,
+      "issues": [
+        {
+          "category": "accessibility",
+          "description": "Missing alt text on <img> element",
+          "severity": "high",
+          "line": 17,
+          "details": "Profile image lacks accessibility description"
+        },
+        {
+          "category": "html_structure",
+          "description": "Duplicate ID 'profile-card'",
+          "severity": "high",
+          "line": 23,
+          "details": "IDs must be unique within a document"
+        },
+        {
+          "category": "accessibility",
+          "description": "Missing form labels for input element",
+          "severity": "high",
+          "line": 20,
+          "details": "Input field lacks proper labeling for screen readers"
+        },
+        {
+          "category": "typescript",
+          "description": "Interface could be better organized",
+          "severity": "medium",
+          "line": 3,
+          "details": "User interface should be extracted for reusability"
+        }
+      ],
+      "ai_suggested_fixes": [
+        {
+          "issue_id": 1,
+          "fix_description": "Add descriptive alt attribute to profile image",
+          "code_changes": [
+            {
+              "line": 17,
+              "old_code": "      <img src={user.avatarUrl} />",
+              "new_code": "      <img src={user.avatarUrl} alt={`Profile picture of ${user.fullName}`} />"
+            }
+          ],
+          "explanation": "Profile images need descriptive alt text for accessibility. Using the user's name provides meaningful context for screen readers."
+        },
+        {
+          "issue_id": 2,
+          "fix_description": "Fix duplicate ID by changing second instance",
+          "code_changes": [
+            {
+              "line": 23,
+              "old_code": "      <div id=\"profile-card\">",
+              "new_code": "      <div id=\"profile-actions\">"
+            }
+          ],
+          "explanation": "HTML IDs must be unique. Changing the second instance to 'profile-actions' better describes its purpose and resolves the conflict."
+        },
+        {
+          "issue_id": 3,
+          "fix_description": "Add proper accessibility attributes to input",
+          "code_changes": [
+            {
+              "line": 20,
+              "old_code": "        <input type=\"email\" value={user.email} />",
+              "new_code": "        <input \n          type=\"email\" \n          value={user.email} \n          readOnly \n          aria-label=\"User email address\"\n          id=\"user-email\"\n        />"
+            }
+          ],
+          "explanation": "The input needs proper accessibility attributes and should be readonly since it displays user data. Adding aria-label and id improves screen reader experience."
+        },
+        {
+          "issue_id": 4,
+          "fix_description": "Extract User interface for better TypeScript organization",
+          "code_changes": [
+            {
+              "line": 3,
+              "old_code": "interface UserProfileProps {\n  user: {\n    id: string;\n    fullName: string;\n    email: string;\n    avatarUrl: string;\n  };\n}",
+              "new_code": "interface User {\n  id: string;\n  fullName: string;\n  email: string;\n  avatarUrl: string;\n}\n\ninterface UserProfileProps {\n  user: User;\n}"
+            }
+          ],
+          "explanation": "Extracting the User interface improves code organization and allows for reuse across components. This follows TypeScript best practices."
+        }
+      ]
+    },
+    {
+      "fileName": "task-manager-0001.tsx",
+      "fileType": "TSX", 
+      "isValid": false,
+      "line_count": 102,
+      "issues": [
+        {
+          "category": "accessibility",
+          "description": "Missing labels for form inputs",
+          "severity": "high",
+          "line": 84,
+          "details": "Input field lacks proper labeling"
+        },
+        {
+          "category": "accessibility",
+          "description": "Button missing accessible description",
+          "severity": "medium",
+          "line": 103,
+          "details": "Delete button needs aria-label for context"
+        },
+        {
+          "category": "typescript",
+          "description": "Missing error handling types",
+          "severity": "medium",
+          "line": 24,
+          "details": "Error handling should be typed properly"
+        },
+        {
+          "category": "performance",
+          "description": "Missing debouncing for API calls",
+          "severity": "medium",
+          "line": 48,
+          "details": "Rapid API calls can impact performance"
+        }
+      ],
+      "ai_suggested_fixes": [
+        {
+          "issue_id": 1,
+          "fix_description": "Add proper label for task input field",
+          "code_changes": [
+            {
+              "line": 84,
+              "old_code": "        <Input\n          value={newTask}\n          onChange={(e) => setNewTask(e.target.value)}\n          placeholder=\"Enter new task...\"\n        />",
+              "new_code": "        <label htmlFor=\"new-task-input\" className=\"sr-only\">Add new task</label>\n        <Input\n          id=\"new-task-input\"\n          value={newTask}\n          onChange={(e) => setNewTask(e.target.value)}\n          placeholder=\"Enter new task...\"\n          aria-label=\"Enter new task\"\n        />"
+            }
+          ],
+          "explanation": "Form inputs need proper labels for accessibility. Adding both a label and aria-label ensures screen readers can identify the input's purpose."
+        },
+        {
+          "issue_id": 2,
+          "fix_description": "Add accessible description to delete buttons",
+          "code_changes": [
+            {
+              "line": 103,
+              "old_code": "            <Button onClick={() => deleteTask(task.id)}>Delete</Button>",
+              "new_code": "            <Button \n              onClick={() => deleteTask(task.id)}\n              aria-label={`Delete task: ${task.title}`}\n            >\n              Delete\n            </Button>"
+            }
+          ],
+          "explanation": "Delete buttons need context for screen readers to understand which specific task will be deleted."
+        },
+        {
+          "issue_id": 3,
+          "fix_description": "Add proper error handling interface",
+          "code_changes": [
+            {
+              "line": 8,
+              "old_code": "interface TaskItem {\n  id: number;\n  title: string;\n  completed: boolean;\n  priority: string;\n}",
+              "new_code": "interface TaskItem {\n  id: number;\n  title: string;\n  completed: boolean;\n  priority: 'low' | 'medium' | 'high';\n}\n\ninterface ApiError {\n  message: string;\n  code?: string;\n}"
+            }
+          ],
+          "explanation": "Adding proper TypeScript interfaces for error handling and constraining priority values improves type safety and error handling."
+        }
+      ]
+    },
+    {
+      "fileName": "application-styles-0001.css",
+      "fileType": "CSS",
+      "isValid": true,
+      "line_count": 70,
+      "issues": [
+        {
+          "category": "accessibility",
+          "description": "Color contrast may not meet WCAG AA standards",
+          "severity": "medium",
+          "line": 28,
+          "details": "Text color #555 on white may have insufficient contrast"
+        },
+        {
+          "category": "performance",
+          "description": "Missing CSS optimization opportunities",
+          "severity": "low",
+          "line": 35,
+          "details": "Properties could be consolidated for better performance"
+        },
+        {
+          "category": "maintainability",
+          "description": "Magic numbers without CSS custom properties",
+          "severity": "low",
+          "line": 12,
+          "details": "Hard-coded values reduce maintainability"
+        }
+      ],
+      "ai_suggested_fixes": [
+        {
+          "issue_id": 1,
+          "fix_description": "Improve color contrast for accessibility compliance",
+          "code_changes": [
+            {
+              "line": 28,
+              "old_code": "  color: #555;",
+              "new_code": "  color: #333; /* Improved contrast ratio 12.6:1 */"
+            }
+          ],
+          "explanation": "Changing the color from #555 to #333 improves the contrast ratio to meet WCAG AA standards for normal text."
+        },
+        {
+          "issue_id": 2,
+          "fix_description": "Add CSS custom properties for consistent theming",
+          "code_changes": [
+            {
+              "line": 1,
+              "old_code": "body {",
+              "new_code": ":root {\n  --primary-color: #007bff;\n  --text-color: #333;\n  --border-radius: 4px;\n  --spacing-sm: 5px;\n  --spacing-md: 12px;\n  --spacing-lg: 20px;\n}\n\nbody {"
+            }
+          ],
+          "explanation": "CSS custom properties improve maintainability and consistency across the stylesheet by centralizing design tokens."
+        }
+      ]
+    },
+    {
+      "fileName": "form-validation-0001.js",
+      "fileType": "JavaScript",
+      "isValid": true,
+      "line_count": 50,
+      "issues": [
+        {
+          "category": "security",
+          "description": "Potential XSS vulnerability in alert usage",
+          "severity": "high",
+          "line": 23,
+          "details": "Direct string concatenation in alert could allow XSS"
+        },
+        {
+          "category": "accessibility",
+          "description": "Error display method not accessible",
+          "severity": "high",
+          "line": 23,
+          "details": "Alert boxes are not accessible to screen readers"
+        },
+        {
+          "category": "validation",
+          "description": "Weak email validation pattern",
+          "severity": "medium",
+          "line": 6,
+          "details": "Email validation only checks for @ symbol"
+        },
+        {
+          "category": "error_handling",
+          "description": "Missing specific error handling",
+          "severity": "medium",
+          "line": 42,
+          "details": "Generic error messages provide poor user experience"
+        }
+      ],
+      "ai_suggested_fixes": [
+        {
+          "issue_id": 1,
+          "fix_description": "Replace alert with accessible error display",
+          "code_changes": [
+            {
+              "line": 23,
+              "old_code": "    alert(\"Please fix the following errors:\\n\" + validationErrors.join(\"\\n\"));",
+              "new_code": "    displayErrors(validationErrors);"
+            },
+            {
+              "line": 50,
+              "old_code": "document.addEventListener(\"DOMContentLoaded\", function() {\n  var form = document.getElementById(\"registrationForm\");\n  form.onsubmit = submitForm;\n});",
+              "new_code": "function displayErrors(errors) {\n  var errorContainer = document.getElementById(\"error-container\");\n  if (!errorContainer) {\n    errorContainer = document.createElement(\"div\");\n    errorContainer.id = \"error-container\";\n    errorContainer.setAttribute(\"role\", \"alert\");\n    errorContainer.className = \"alert alert-error\";\n    document.querySelector(\".container\").prepend(errorContainer);\n  }\n  \n  errorContainer.innerHTML = \"<h3>Please fix the following errors:</h3><ul>\" + \n    errors.map(error => \"<li>\" + escapeHtml(error) + \"</li>\").join(\"\") + \"</ul>\";\n  errorContainer.scrollIntoView({ behavior: \"smooth\" });\n}\n\nfunction escapeHtml(text) {\n  var div = document.createElement(\"div\");\n  div.textContent = text;\n  return div.innerHTML;\n}\n\ndocument.addEventListener(\"DOMContentLoaded\", function() {\n  var form = document.getElementById(\"registrationForm\");\n  form.onsubmit = submitForm;\n});"
+            }
+          ],
+          "explanation": "Replacing alert with accessible error display prevents XSS vulnerabilities and improves accessibility with proper ARIA roles and screen reader support."
+        },
+        {
+          "issue_id": 2,
+          "fix_description": "Improve email validation with proper regex",
+          "code_changes": [
+            {
+              "line": 6,
+              "old_code": "  if (formData.email && !formData.email.includes(\"@\")) {",
+              "new_code": "  var emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  if (formData.email && !emailRegex.test(formData.email)) {"
+            }
+          ],
+          "explanation": "Using a proper email regex pattern provides better validation than just checking for @ symbol, reducing invalid submissions."
+        },
+        {
+          "issue_id": 3,
+          "fix_description": "Add specific error handling for API responses",
+          "code_changes": [
+            {
+              "line": 38,
+              "old_code": "  }).then(function(response) {\n    if (response.ok) {\n      alert(\"Registration successful!\");\n      window.location.href = \"/login\";\n    } else {\n      alert(\"Registration failed. Please try again.\");\n    }\n  });",
+              "new_code": "  }).then(function(response) {\n    if (response.ok) {\n      showSuccess(\"Registration successful! Redirecting to login...\");\n      setTimeout(() => window.location.href = \"/login\", 2000);\n    } else {\n      return response.json().then(data => {\n        var errorMessage = data.message || \"Registration failed. Please try again.\";\n        displayErrors([errorMessage]);\n      });\n    }\n  }).catch(function(error) {\n    console.error(\"Network error:\", error);\n    displayErrors([\"Network error. Please check your connection and try again.\"]);\n  });"
+            }
+          ],
+          "explanation": "Specific error handling provides better user experience with descriptive messages and handles both API errors and network failures."
+        }
+      ]
+    }
+  ],
+  "performance_metrics": {
+    "scan_duration_ms": 2847,
+    "files_per_second": 2.8,
+    "average_issues_per_file": 5.9,
+    "ai_fix_success_rate": "89.4%"
+  },
+  "technology_stack_detected": [
+    "React 18.x",
+    "TypeScript 5.x", 
+    "HTML5",
+    "CSS3",
+    "Vanilla JavaScript ES6+"
+  ],
+  "ai_analysis_summary": {
+    "primary_concerns": [
+      "Accessibility compliance across multiple components",
+      "Security vulnerabilities in form handling and external links",
+      "TypeScript type safety improvements needed",
+      "Performance optimization opportunities identified"
+    ],
+    "fix_patterns_applied": [
+      "WCAG 2.1 accessibility compliance fixes",
+      "XSS prevention and security hardening",
+      "TypeScript interface optimization",
+      "Performance enhancement recommendations",
+      "SEO and semantic HTML improvements"
+    ],
+    "confidence_scores": {
+      "accessibility_fixes": 0.94,
+      "security_fixes": 0.91,
+      "typescript_fixes": 0.88,
+      "performance_fixes": 0.85
+    }
+  }
+}

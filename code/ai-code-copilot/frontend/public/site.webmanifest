@@ -1,0 +1,16 @@
+{
+  "name": "AI Code Copilot",
+  "short_name": "AI Copilot",
+  "description": "AI-powered code analysis and fixing tool for web applications",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

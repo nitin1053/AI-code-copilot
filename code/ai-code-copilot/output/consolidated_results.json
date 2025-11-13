@@ -1,0 +1,431 @@
+[
+  {
+    "fileName": "web_components/internal-dashboard-0001.html",
+    "fileType": "HTML",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "accessibility",
+        "description": "Missing alt text on <img>",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing lang attribute on <html>",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing form labels / aria-label",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Low color contrast failing WCAG AA",
+        "severity": "high"
+      },
+      {
+        "category": "seo",
+        "description": "Missing title or duplicate title tags",
+        "severity": "medium"
+      },
+      {
+        "category": "seo",
+        "description": "Missing meta description",
+        "severity": "medium"
+      },
+      {
+        "category": "seo",
+        "description": "Broken/relative canonical link",
+        "severity": "low"
+      },
+      {
+        "category": "security",
+        "description": "target=_blank without rel",
+        "severity": "medium"
+      },
+      {
+        "category": "performance",
+        "description": "Missing loading='lazy' for large images",
+        "severity": "medium"
+      },
+      {
+        "category": "structure",
+        "description": "Invalid nesting (e.g., block inside inline)",
+        "severity": "medium"
+      },
+      {
+        "category": "design",
+        "description": "Inline styles instead of design token usage",
+        "severity": "medium"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "<img src=\"dashboard-chart.png\" alt=\"Monthly revenue chart showing 25% growth\">",
+        "rationale": "Add descriptive alt text for screen readers to improve accessibility"
+      },
+      {
+        "diff": "<html lang=\"en\">",
+        "rationale": "Add language attribute to help screen readers and search engines"
+      },
+      {
+        "diff": "<label for=\"search-input\">Search Dashboard</label><input id=\"search-input\" type=\"text\" placeholder=\"Search...\">",
+        "rationale": "Associate labels with form controls for better accessibility"
+      },
+      {
+        "diff": "Replace #666666 with text-secondary class (ensures WCAG AA compliance)",
+        "rationale": "Use design tokens that meet color contrast requirements"
+      },
+      {
+        "diff": "<title>Internal Dashboard - Analytics Overview</title>",
+        "rationale": "Add descriptive page title for SEO and user experience"
+      },
+      {
+        "diff": "<meta name=\"description\" content=\"Internal analytics dashboard showing key metrics, revenue trends, and performance indicators.\">",
+        "rationale": "Improve SEO with relevant meta description"
+      },
+      {
+        "diff": "<link rel=\"canonical\" href=\"https://company.com/dashboard\">",
+        "rationale": "Fix canonical URL to prevent duplicate content issues"
+      },
+      {
+        "diff": "<a href=\"/external-link\" target=\"_blank\" rel=\"noopener noreferrer\">External Link</a>",
+        "rationale": "Add security attributes to prevent tabnabbing attacks"
+      },
+      {
+        "diff": "<img src=\"large-chart.png\" loading=\"lazy\" alt=\"Performance metrics\">",
+        "rationale": "Lazy load images to improve page performance"
+      },
+      {
+        "diff": "Move <span> outside of <p> or change to <div>",
+        "rationale": "Fix invalid HTML nesting that breaks document structure"
+      },
+      {
+        "diff": "Replace style=\"color: #ff0000\" with class=\"text-danger\"",
+        "rationale": "Use design system tokens for consistent styling and maintainability"
+      }
+    ],
+    "rationale": "Comprehensive analysis of internal dashboard component identifying critical accessibility, SEO, and performance issues with AI-generated fixes."
+  },
+  {
+    "fileName": "react_components/user-profile-widget-0001.tsx",
+    "fileType": "TSX",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "accessibility",
+        "description": "Missing alt text on <img>",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing form labels / aria-label",
+        "severity": "high"
+      },
+      {
+        "category": "structure",
+        "description": "Duplicate IDs in document",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Incorrect heading order (h1 -> h3 skip)",
+        "severity": "medium"
+      },
+      {
+        "category": "security",
+        "description": "target=_blank without rel",
+        "severity": "medium"
+      },
+      {
+        "category": "i18n",
+        "description": "Hard-coded English strings not using i18n",
+        "severity": "medium"
+      },
+      {
+        "category": "design",
+        "description": "Direct color hex instead of design tokens",
+        "severity": "medium"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "<img src={avatarUrl} alt={`Avatar of ${user.fullName}`} className=\"w-12 h-12 rounded-full\">",
+        "rationale": "Add dynamic alt text using user data for better screen reader experience"
+      },
+      {
+        "diff": "<label htmlFor=\"email-input\">Email Address</label><input id=\"email-input\" type=\"email\" value={email} onChange={handleEmailChange} />",
+        "rationale": "Associate form labels with inputs for accessibility compliance"
+      },
+      {
+        "diff": "Replace id=\"profile-card\" with id={`profile-card-${user.id}`}",
+        "rationale": "Make IDs unique by including user ID to prevent DOM conflicts"
+      },
+      {
+        "diff": "Change <h3> to <h2> to maintain proper heading hierarchy",
+        "rationale": "Follow semantic heading order for better document structure and accessibility"
+      },
+      {
+        "diff": "<a href={profileUrl} target=\"_blank\" rel=\"noopener noreferrer\">View Full Profile</a>",
+        "rationale": "Add security attributes to external links to prevent security vulnerabilities"
+      },
+      {
+        "diff": "Replace \"Edit Profile\" with {t('profile.edit')}",
+        "rationale": "Use internationalization keys to support multiple languages"
+      },
+      {
+        "diff": "Replace backgroundColor: '#3b82f6' with className=\"bg-primary\"",
+        "rationale": "Use design system tokens instead of hardcoded colors for consistency"
+      }
+    ],
+    "rationale": "React component analysis focusing on accessibility, security, and internationalization best practices."
+  },
+  {
+    "fileName": "react_components/user-profile-widget-0002.tsx",
+    "fileType": "TSX",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "security",
+        "description": "Potential CSP/XSS risk with unsafe innerHTML",
+        "severity": "high"
+      },
+      {
+        "category": "security",
+        "description": "Inline script tag with unsanitized JS",
+        "severity": "high"
+      },
+      {
+        "category": "performance",
+        "description": "Large base64 image embedded",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing alt text on <img>",
+        "severity": "high"
+      },
+      {
+        "category": "security",
+        "description": "target=_blank without rel",
+        "severity": "medium"
+      },
+      {
+        "category": "performance",
+        "description": "Missing loading='lazy' for large images",
+        "severity": "medium"
+      },
+      {
+        "category": "design",
+        "description": "Use of non-standard component (off-design)",
+        "severity": "low"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "Replace dangerouslySetInnerHTML with proper React components or DOMPurify.sanitize()",
+        "rationale": "Prevent XSS attacks by sanitizing user-generated content before rendering"
+      },
+      {
+        "diff": "Remove inline <script> tags and move JavaScript to separate secure modules",
+        "rationale": "Eliminate script injection vulnerabilities and improve Content Security Policy compliance"
+      },
+      {
+        "diff": "Replace base64 image with optimized external image URL: <img src=\"/api/avatars/optimized/${userId}.webp\">",
+        "rationale": "Reduce bundle size and improve loading performance with optimized image delivery"
+      },
+      {
+        "diff": "<img src={imageUrl} alt={`Profile photo of ${userName}`} loading=\"lazy\">",
+        "rationale": "Add descriptive alt text and lazy loading for better accessibility and performance"
+      },
+      {
+        "diff": "<a href={externalUrl} target=\"_blank\" rel=\"noopener noreferrer\">",
+        "rationale": "Secure external links to prevent tabnabbing and improve security posture"
+      },
+      {
+        "diff": "<img src={avatarUrl} loading=\"lazy\" alt=\"User avatar\">",
+        "rationale": "Implement lazy loading to improve initial page load performance"
+      },
+      {
+        "diff": "Replace custom component with <ProfileCard> from design system",
+        "rationale": "Use standardized design system components for consistency and maintainability"
+      }
+    ],
+    "rationale": "Security-focused analysis identifying critical XSS vulnerabilities and performance optimization opportunities."
+  },
+  {
+    "fileName": "stylesheets/marketing-landing-0005.css",
+    "fileType": "CSS",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "design",
+        "description": "Direct color hex instead of design tokens",
+        "severity": "medium"
+      },
+      {
+        "category": "design",
+        "description": "Inline styles instead of design token usage",
+        "severity": "medium"
+      },
+      {
+        "category": "performance",
+        "description": "Non-minified inline CSS/JS",
+        "severity": "low"
+      },
+      {
+        "category": "accessibility",
+        "description": "Low color contrast failing WCAG AA",
+        "severity": "high"
+      },
+      {
+        "category": "performance",
+        "description": "Missing CSS optimization",
+        "severity": "medium"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "Replace #ff6b6b with var(--color-danger) or .text-danger class",
+        "rationale": "Use design system color tokens for consistent branding and easier theme management"
+      },
+      {
+        "diff": "Replace inline style=\"margin: 20px\" with class=\"mb-5\"",
+        "rationale": "Use utility classes from design system instead of inline styles for better maintainability"
+      },
+      {
+        "diff": "Minify CSS: .btn{padding:12px 24px;border-radius:6px}",
+        "rationale": "Reduce file size and improve loading performance with minified CSS"
+      },
+      {
+        "diff": "Change color: #ccc to color: var(--text-secondary) /* #6b7280 - meets WCAG AA */",
+        "rationale": "Improve accessibility by using colors that meet WCAG contrast requirements"
+      },
+      {
+        "diff": "Add CSS compression and remove unused selectors",
+        "rationale": "Optimize CSS delivery for better Core Web Vitals and user experience"
+      }
+    ],
+    "rationale": "CSS analysis focusing on design system compliance, accessibility, and performance optimization."
+  },
+  {
+    "fileName": "web_components/checkout-form-0003.html",
+    "fileType": "HTML",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "accessibility",
+        "description": "Missing form labels / aria-label",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing lang attribute on <html>",
+        "severity": "high"
+      },
+      {
+        "category": "security",
+        "description": "Form lacks CSRF protection",
+        "severity": "high"
+      },
+      {
+        "category": "accessibility",
+        "description": "Missing required field indicators",
+        "severity": "medium"
+      },
+      {
+        "category": "seo",
+        "description": "Missing structured data for checkout",
+        "severity": "medium"
+      },
+      {
+        "category": "performance",
+        "description": "Missing form validation caching",
+        "severity": "low"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "<label for=\"card-number\">Credit Card Number *</label><input id=\"card-number\" type=\"text\" required aria-describedby=\"card-help\">",
+        "rationale": "Add proper form labels and ARIA attributes for screen reader accessibility"
+      },
+      {
+        "diff": "<html lang=\"en\">",
+        "rationale": "Specify document language for assistive technologies and search engines"
+      },
+      {
+        "diff": "<input type=\"hidden\" name=\"_token\" value=\"{{ csrf_token() }}\">",
+        "rationale": "Add CSRF token to prevent cross-site request forgery attacks"
+      },
+      {
+        "diff": "Add aria-required=\"true\" and visual indicators (*) for required fields",
+        "rationale": "Clearly indicate required fields for better user experience and accessibility"
+      },
+      {
+        "diff": "Add JSON-LD structured data for checkout process to improve SEO",
+        "rationale": "Help search engines understand the checkout flow and improve rich snippets"
+      },
+      {
+        "diff": "Implement client-side validation caching to reduce server requests",
+        "rationale": "Improve form performance and user experience with smart validation"
+      }
+    ],
+    "rationale": "E-commerce checkout form analysis emphasizing security, accessibility, and conversion optimization."
+  },
+  {
+    "fileName": "api_components/user-service-0001.js",
+    "fileType": "JavaScript",
+    "isValid": false,
+    "issues": [
+      {
+        "category": "security",
+        "description": "SQL injection vulnerability",
+        "severity": "high"
+      },
+      {
+        "category": "security",
+        "description": "Missing input validation",
+        "severity": "high"
+      },
+      {
+        "category": "security",
+        "description": "Hardcoded credentials",
+        "severity": "high"
+      },
+      {
+        "category": "performance",
+        "description": "Missing database connection pooling",
+        "severity": "medium"
+      },
+      {
+        "category": "structure",
+        "description": "Inconsistent error handling",
+        "severity": "medium"
+      }
+    ],
+    "aiSuggestedPatches": [
+      {
+        "diff": "Replace `SELECT * FROM users WHERE id = ${userId}` with prepared statements using parameterized queries",
+        "rationale": "Prevent SQL injection attacks by using parameterized queries instead of string concatenation"
+      },
+      {
+        "diff": "Add input validation: if (!userId || typeof userId !== 'number') throw new ValidationError('Invalid user ID')",
+        "rationale": "Validate all inputs to prevent injection attacks and ensure data integrity"
+      },
+      {
+        "diff": "Replace hardcoded password with process.env.DB_PASSWORD",
+        "rationale": "Use environment variables for sensitive configuration to improve security"
+      },
+      {
+        "diff": "Implement connection pooling: const pool = mysql.createPool({connectionLimit: 10, ...config})",
+        "rationale": "Improve performance and resource management with database connection pooling"
+      },
+      {
+        "diff": "Standardize error handling with try-catch blocks and proper error logging",
+        "rationale": "Ensure consistent error handling and improve debugging capabilities"
+      }
+    ],
+    "rationale": "Backend API security analysis identifying critical vulnerabilities and performance improvements."
+  }
+]

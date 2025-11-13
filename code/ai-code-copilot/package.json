@@ -1,0 +1,55 @@
+{
+  "name": "ai-code-copilot",
+  "version": "1.0.0",
+  "description": "AI-powered Code Copilot for Web Apps - Scans and improves web application codebases",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:cli": "cd cli && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:cli",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:cli": "cd cli && npm run build",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:cli",
+    "test:backend": "cd backend && npm run test",
+    "test:frontend": "cd frontend && npm run test",
+    "test:cli": "cd cli && npm run test",
+    "lint": "npm run lint:backend && npm run lint:frontend && npm run lint:cli",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:cli": "cd cli && npm run lint",
+    "format": "prettier --write . --ignore-path .gitignore",
+    "start": "npm run start:backend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "docker:build": "docker build -t ai-code-copilot .",
+    "docker:run": "docker run -p 3000:3000 -p 5000:5000 ai-code-copilot"
+  },
+  "keywords": [
+    "ai",
+    "code-analysis",
+    "accessibility",
+    "seo",
+    "security",
+    "performance",
+    "web-development",
+    "copilot",
+    "groq",
+    "typescript"
+  ],
+  "author": "AI Code Copilot Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,219 @@
+/* Performance Issues */
+
+/* Excessive selectors and specificity */
+div.container div.content div.article div.header h1.title {
+  color: red !important;
+  font-size: 24px !important;
+}
+
+/* Unused CSS */
+.never-used-class {
+  background-color: purple;
+  padding: 20px;
+  margin: 10px;
+}
+
+.another-unused-class {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Inefficient selectors */
+* {
+  box-sizing: border-box; /* This is actually good, but can be overused */
+}
+
+div div div div {
+  border: 1px solid black;
+}
+
+[class*="button"] {
+  /* Expensive attribute selector */
+  padding: 10px;
+}
+
+/* Large, unoptimized styles */
+.massive-shadow {
+  box-shadow: 
+    0 0 10px rgba(0,0,0,0.1),
+    0 0 20px rgba(0,0,0,0.1),
+    0 0 30px rgba(0,0,0,0.1),
+    0 0 40px rgba(0,0,0,0.1),
+    0 0 50px rgba(0,0,0,0.1);
+}
+
+/* Design System Violations */
+
+/* Custom colors instead of design tokens */
+.primary-button {
+  background-color: #3b82f6; /* Should use var(--color-primary) */
+  color: #ffffff;
+  padding: 12px 24px; /* Should use var(--spacing-3) var(--spacing-6) */
+  border-radius: 6px; /* Should use var(--border-radius-md) */
+  font-size: 14px; /* Should use var(--font-size-sm) */
+}
+
+.secondary-button {
+  background-color: #6b7280; /* Custom color */
+  color: #f3f4f6;
+  padding: 10px 20px; /* Non-standard spacing */
+  border-radius: 4px;
+  font-size: 13px; /* Non-standard font size */
+}
+
+/* Inconsistent spacing */
+.card {
+  margin: 16px; /* Should use design token */
+  padding: 18px; /* Non-standard value */
+  gap: 14px; /* Should be 12px or 16px */
+}
+
+.modal {
+  padding: 23px; /* Arbitrary value */
+  margin: 31px; /* Arbitrary value */
+}
+
+/* Wrong typography scale */
+.heading-custom {
+  font-size: 28px; /* Should use var(--font-size-xl) or similar */
+  line-height: 1.3; /* Should use var(--line-height-relaxed) */
+  font-weight: 650; /* Non-standard weight */
+}
+
+/* Accessibility Issues */
+
+/* Poor color contrast */
+.low-contrast {
+  background-color: #ffff00; /* Yellow */
+  color: #ffffff; /* White - poor contrast */
+}
+
+.very-low-contrast {
+  background-color: #cccccc; /* Light gray */
+  color: #dddddd; /* Lighter gray - fails WCAG */
+}
+
+/* Missing focus styles */
+.button-no-focus {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px;
+}
+
+.button-no-focus:focus {
+  outline: none; /* Removes default focus - accessibility issue */
+}
+
+/* Too small touch targets */
+.tiny-button {
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+}
+
+/* Security Issues */
+
+/* Potentially unsafe external references */
+@import url('http://malicious-site.com/styles.css'); /* Insecure HTTP */
+@import url('https://untrusted-cdn.com/fonts.css'); /* Untrusted source */
+
+/* Content injection risks */
+.user-content::before {
+  content: attr(data-user-input); /* Could be XSS vector */
+}
+
+/* SEO Issues */
+
+/* Hidden content (could be seen as cloaking) */
+.seo-hidden {
+  position: absolute;
+  left: -9999px;
+  color: white;
+  background-color: white;
+}
+
+.text-indent-hidden {
+  text-indent: -9999px;
+  overflow: hidden;
+}
+
+/* Structural Issues */
+
+/* Overly specific selectors */
+body.homepage .container .main-content .article-list .article:first-child .title {
+  color: red;
+}
+
+/* Deprecated or non-standard properties */
+.deprecated-styles {
+  filter: alpha(opacity=50); /* IE-specific, deprecated */
+  -webkit-box-reflect: below 10px; /* Non-standard */
+  zoom: 1; /* IE-specific hack */
+}
+
+/* Magic numbers and lack of maintainability */
+.magic-numbers {
+  margin-top: 23.5px;
+  padding-left: 17.3px;
+  font-size: 15.7px;
+  line-height: 1.234567;
+  z-index: 999999;
+}
+
+/* Responsive Issues */
+
+/* Fixed units instead of responsive units */
+.fixed-width {
+  width: 800px; /* Should be responsive */
+  height: 600px;
+  font-size: 16px; /* Should use rem or em */
+}
+
+/* Missing mobile-first approach */
+.desktop-first {
+  display: flex;
+  flex-direction: row;
+}
+
+@media (max-width: 768px) {
+  .desktop-first {
+    display: block; /* Should be mobile-first */
+  }
+}
+
+/* Internationalization Issues */
+
+/* Fixed text direction */
+.fixed-direction {
+  text-align: left; /* Should consider RTL languages */
+  direction: ltr;
+}
+
+/* Fixed font stack without international considerations */
+.western-fonts-only {
+  font-family: "Helvetica Neue", Arial, sans-serif; /* No CJK font support */
+}
+
+/* Performance - Large CSS File Issues */
+
+/* Repeated styles that could be consolidated */
+.button-1 { background: blue; padding: 10px; border: none; color: white; }
+.button-2 { background: red; padding: 10px; border: none; color: white; }
+.button-3 { background: green; padding: 10px; border: none; color: white; }
+.button-4 { background: purple; padding: 10px; border: none; color: white; }
+.button-5 { background: orange; padding: 10px; border: none; color: white; }
+
+/* Complex animations that could impact performance */
+.heavy-animation {
+  animation: complexMove 2s infinite;
+}
+
+@keyframes complexMove {
+  0% { transform: translateX(0) translateY(0) scale(1) rotate(0deg); }
+  25% { transform: translateX(100px) translateY(50px) scale(1.1) rotate(90deg); }
+  50% { transform: translateX(200px) translateY(100px) scale(1.2) rotate(180deg); }
+  75% { transform: translateX(300px) translateY(150px) scale(1.1) rotate(270deg); }
+  100% { transform: translateX(0) translateY(0) scale(1) rotate(360deg); }
+}

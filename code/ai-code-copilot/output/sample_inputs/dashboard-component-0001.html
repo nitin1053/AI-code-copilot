@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Company Dashboard</h1>
+        
+        <nav>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#reports">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section id="overview">
+                <h2>Overview</h2>
+                <div class="metrics">
+                    <div class="metric-card">
+                        <h3>Revenue</h3>
+                        <span class="value">$125,890</span>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Users</h3>
+                        <span class="value">4,521</span>
+                    </div>
+                </div>
+                
+                <img src="dashboard-chart.png">
+            </section>
+            
+            <section id="analytics">
+                <h2>Analytics</h2>
+                <p style="color: #666666;">Performance metrics for the current month</p>
+                
+                <div class="chart-container">
+                    <img src="large-chart.png">
+                </div>
+                
+                <a href="/external-analytics" target="_blank">View External Analytics</a>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Copyright 2024 Company Inc.</p>
+        </footer>
+    </div>
+</body>
+</html>

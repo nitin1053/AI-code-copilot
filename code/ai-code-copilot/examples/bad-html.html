@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- Missing title -->
+    <!-- Missing meta description -->
+</head>
+<body>
+    <!-- Missing lang attribute on html -->
+    
+    <!-- Accessibility Issues -->
+    <img src="logo.png">  <!-- Missing alt attribute -->
+    <img src="banner.jpg" alt="">  <!-- Empty alt attribute -->
+    
+    <!-- Structural Issues -->
+    <div id="main-content">Main content</div>
+    <div id="main-content">Duplicate ID!</div>  <!-- Duplicate ID -->
+    
+    <p>
+        <div>Invalid nesting - block element inside paragraph</div>
+    </p>
+    
+    <!-- SEO Issues -->
+    <h1>First Heading</h1>
+    <h1>Another H1 tag</h1>  <!-- Multiple H1 tags -->
+    <h3>Skipped H2</h3>  <!-- Heading hierarchy skip -->
+    
+    <!-- Security Issues -->
+    <a href="https://external-site.com" target="_blank">External Link</a>  <!-- Missing rel="noopener" -->
+    <button onclick="alert('XSS risk')">Click me</button>  <!-- Inline event handler -->
+    
+    <!-- Performance Issues -->
+    <img src="large-image.jpg" width="800" height="600">  <!-- Large image without lazy loading -->
+    <img src="image.jpg">  <!-- Missing width/height attributes -->
+    
+    <!-- i18n Issues -->
+    <p>This is hardcoded English text that should be internationalized</p>
+    <span>Welcome to our website!</span>
+    
+    <form>
+        <input type="text" placeholder="Enter your name">  <!-- Hardcoded placeholder -->
+        <button type="submit">Submit</button>  <!-- Hardcoded button text -->
+    </form>
+</body>
+</html>
